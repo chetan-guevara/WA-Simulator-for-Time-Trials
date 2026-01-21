@@ -2,7 +2,7 @@ import { useChatStore } from "@/hooks/use-chat-store";
 import { Avatar } from "./Avatar";
 import { format } from "date-fns";
 import { clsx } from "clsx";
-import { Search, MoreVertical, Plus, RotateCcw } from "lucide-react";
+import { Search, MoreVertical, Plus, RotateCcw, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -128,6 +128,28 @@ export function ChatList() {
             </TooltipTrigger>
             <TooltipContent>
               <p>Reset Small Database</p>
+            </TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="text-[#54656f]"
+                data-testid="button-knowledge-base"
+                asChild
+              >
+                <a 
+                  href="https://www.notion.so/Digital-Marketing-Agency-BrightWave-Digital-Demo-Company-2d9b8f45a4c980a39e1fe264468617a6" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                >
+                  <FileText className="w-5 h-5" />
+                </a>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Download or view the demo knowledge database</p>
             </TooltipContent>
           </Tooltip>
           <Button variant="ghost" size="icon" className="text-[#54656f]">
