@@ -127,7 +127,7 @@ export function ChatList() {
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              <p>Reset Small Database</p>
+              <p>Reset the time trial</p>
             </TooltipContent>
           </Tooltip>
           <Tooltip>
