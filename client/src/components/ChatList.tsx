@@ -24,9 +24,13 @@ export function ChatList() {
   const [newName, setNewName] = useState("");
   const [newPhone, setNewPhone] = useState("");
 
-  const filteredConversations = conversations.filter((c) =>
-    c.contact.name.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredConversations = conversations
+    .filter((c) => c.contact.name.toLowerCase().includes(searchQuery.toLowerCase()))
+    .sort((a, b) => {
+      const aTime = a.messages.length > 0 ? new Date(a.messages[a.messages.length - 1].ts).getTime() : 0;
+      const bTime = b.messages.length > 0 ? new Date(b.messages[b.messages.length - 1].ts).getTime() : 0;
+      return bTime - aTime;
+    });
 
   const handleCreateChat = () => {
     if (newName.trim()) {
@@ -52,7 +56,24 @@ export function ChatList() {
   const getLastTime = (conv: typeof conversations[0]) => {
     if (conv.messages.length === 0) return "";
     const last = conv.messages[conv.messages.length - 1];
-    return format(new Date(last.ts), "h:mm a");
+    const msgDate = new Date(last.ts);
+    const today = new Date();
+    const yesterday = new Date(today);
+    yesterday.setDate(yesterday.getDate() - 1);
+    
+    const isToday = msgDate.toDateString() === today.toDateString();
+    const isYesterday = msgDate.toDateString() === yesterday.toDateString();
+    const isThisYear = msgDate.getFullYear() === today.getFullYear();
+    
+    if (isToday) {
+      return format(msgDate, "h:mm a");
+    } else if (isYesterday) {
+      return "Yesterday";
+    } else if (isThisYear) {
+      return format(msgDate, "MMM d");
+    } else {
+      return format(msgDate, "M/d/yy");
+    }
   };
 
   return (
