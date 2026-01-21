@@ -108,39 +108,6 @@ export const useChatStore = create<ChatState>((set, get) => ({
       
       // Start simulation of ticks
       simulateMessageStatus(activeConversationId, messageId, set, get);
-
-      // Simulate reply after 3-5 seconds
-      setTimeout(() => {
-        const { conversations: currentConvs } = get();
-        const replyId = nanoid();
-        const replyMessage: Message = {
-          id: replyId,
-          from: "them",
-          text: `Auto-reply to "${text.substring(0, 10)}..."`,
-          ts: new Date(),
-          status: "delivered", // incoming messages arrive delivered
-        };
-
-        const withReply = currentConvs.map((c) => {
-          if (c.id === activeConversationId) {
-            return {
-              ...c,
-              messages: [...c.messages, replyMessage],
-              unread: get().activeConversationId === activeConversationId ? 0 : (c.unread || 0) + 1
-            };
-          }
-          return c;
-        });
-
-        // Re-sort to top again on reply
-        const activeAfterReply = withReply.find(c => c.id === activeConversationId);
-        const othersAfterReply = withReply.filter(c => c.id !== activeConversationId);
-        
-        if (activeAfterReply) {
-          set({ conversations: [activeAfterReply, ...othersAfterReply] });
-        }
-
-      }, 3000);
     }
   },
 
