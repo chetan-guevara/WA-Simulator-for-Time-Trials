@@ -1,0 +1,64 @@
+Build a web app in this Replit project that simulates WhatsApp Web’s core UI and interactions, WITHOUT using WhatsApp branding, logos, proprietary icons, or copied assets. The goal is a time-trial demo that feels like WhatsApp Web in layout and behavior, but uses original styling and generic icons.
+
+Tech stack:
+- Vite + React (JavaScript)
+- No backend. No database. No external APIs.
+- All data stored in in-memory state only.
+
+App requirements:
+1) Layout (WhatsApp-Web style, but not an exact copy)
+- Two-pane responsive layout:
+  - Left pane: header + search + chat list (conversations)
+  - Right pane: header + message history + composer
+- Chat list shows: contact name, last message preview, last message time.
+- Selecting a conversation loads it on the right pane.
+- Sent messages align right, received align left.
+- Bubbles, subtle timestamps, and “tick” indicators (text-based like ✓ and ✓✓ are fine).
+- Message list scrolls; auto-scroll to bottom when a new message is sent.
+- Mobile responsive: left pane collapses on small screens with a back button.
+
+2) Simulation behavior (no real messaging)
+- Preload the app with sample conversations + messages using a hardcoded JSON file (e.g., src/data.js).
+- Send a message:
+  - Use input + Send button
+  - Press Enter to send (Shift+Enter inserts newline)
+  - Message is appended to the selected conversation thread.
+  - Move that conversation to the top of the chat list.
+  - Simulate status progression: “sent” -> “delivered” after ~500ms -> “read” after ~1200ms ONLY if the conversation is currently open.
+- “Typing…” indicator: when the user types in the composer, show a brief typing indicator in the chat header (purely local simulation).
+- “New Chat” button:
+  - Prompt for contact name and number
+  - Create a new empty conversation
+  - Open it immediately and place it at the top of the list
+- “Refresh / Reset” button:
+  - Completely reset all app state back to the original hardcoded dataset
+  - Discard any new chats and new messages
+
+3) Message import readiness
+- Implement a single function `importConversationDump(dump)` that can accept a JSON object shaped like:
+  {
+    conversations: [
+      { contact: {name, phone}, messages: [{from: "me"|"them", text, ts, status}] }
+    ]
+  }
+  and replaces the current in-memory dataset safely.
+- Include a commented example dump in code for later use.
+- Do NOT implement file upload yet; just the function.
+
+4) Styling
+- Create a clean, minimal “WhatsApp-like” theme: muted greens/greys, soft shadows, subtle separators, rounded bubbles, and a patterned-ish chat background made with CSS gradients (NOT copied images).
+- No external icon libraries required; use simple inline SVG or plain text symbols.
+- Use system fonts (or an open Google Font that is NOT WhatsApp’s).
+
+Deliverables:
+- Working app running in-browser.
+- Provide these files:
+  - src/main.jsx
+  - src/App.jsx
+  - src/data.js
+  - src/styles.css
+- Include clear comments in code for where to tweak theme colors, seed data, and the import function.
+- Ensure `npm install` and `npm run dev -- --host 0.0.0.0 --port 3000` works in Replit.
+
+Important constraints:
+- This is a simulation only. No sockets. No backend. No WhatsApp brand assets.
