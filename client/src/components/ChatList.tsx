@@ -2,13 +2,11 @@ import { useChatStore } from "@/hooks/use-chat-store";
 import { Avatar } from "./Avatar";
 import { format } from "date-fns";
 import { clsx } from "clsx";
-import { Search, MoreVertical, Plus, RotateCcw, FileText } from "lucide-react";
+import { Search, RotateCcw, FileText, Play, Pause, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useState } from "react";
-import { nanoid } from "nanoid";
+import { useState, useEffect, useRef } from "react";
 
 export function ChatList() {
   const {
@@ -17,13 +15,56 @@ export function ChatList() {
     setActiveConversation,
     searchQuery,
     setSearchQuery,
-    createConversation,
     resetData,
   } = useChatStore();
 
-  const [newChatOpen, setNewChatOpen] = useState(false);
-  const [newName, setNewName] = useState("");
-  const [newPhone, setNewPhone] = useState("");
+  const [timerRunning, setTimerRunning] = useState(false);
+  const [timerPaused, setTimerPaused] = useState(false);
+  const [elapsedTime, setElapsedTime] = useState(0);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    if (timerRunning && !timerPaused) {
+      intervalRef.current = setInterval(() => {
+        setElapsedTime((prev) => prev + 1);
+      }, 1000);
+    } else if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+    }
+
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [timerRunning, timerPaused]);
+
+  const formatTime = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
+  };
+
+  const handleStartTimer = () => {
+    setTimerRunning(true);
+    setTimerPaused(false);
+    setElapsedTime(0);
+  };
+
+  const handlePauseTimer = () => {
+    setTimerPaused(!timerPaused);
+  };
+
+  const handleStopTimer = () => {
+    setTimerRunning(false);
+    setTimerPaused(false);
+    setElapsedTime(0);
+  };
+
+  const handleResetTrial = () => {
+    handleStopTimer();
+    resetData();
+  };
 
   const filteredConversations = conversations
     .filter((c) => c.contact.name.toLowerCase().includes(searchQuery.toLowerCase()))
@@ -32,20 +73,6 @@ export function ChatList() {
       const bTime = b.messages.length > 0 ? new Date(b.messages[b.messages.length - 1].ts).getTime() : 0;
       return bTime - aTime;
     });
-
-  const handleCreateChat = () => {
-    if (newName.trim()) {
-      createConversation({
-        id: nanoid(),
-        name: newName.trim(),
-        phone: newPhone.trim() || undefined,
-        avatarColor: `bg-${["blue", "green", "purple", "pink", "orange", "teal"][Math.floor(Math.random() * 6)]}-500`,
-      });
-      setNewName("");
-      setNewPhone("");
-      setNewChatOpen(false);
-    }
-  };
 
   const getLastMessage = (conv: typeof conversations[0]) => {
     if (conv.messages.length === 0) return "No messages yet";
@@ -85,42 +112,62 @@ export function ChatList() {
           <Avatar name="Me" className="w-10 h-10 text-sm bg-primary" />
         </div>
         <div className="flex items-center gap-1">
-          <Dialog open={newChatOpen} onOpenChange={setNewChatOpen}>
-            <DialogTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-[#54656f]" data-testid="button-new-chat">
-                <Plus className="w-5 h-5" />
-              </Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>New Chat</DialogTitle>
-              </DialogHeader>
-              <div className="flex flex-col gap-4 mt-4">
-                <Input
-                  placeholder="Contact Name"
-                  value={newName}
-                  onChange={(e) => setNewName(e.target.value)}
-                  data-testid="input-new-contact-name"
-                />
-                <Input
-                  placeholder="Phone Number (optional)"
-                  value={newPhone}
-                  onChange={(e) => setNewPhone(e.target.value)}
-                  data-testid="input-new-contact-phone"
-                />
-                <Button onClick={handleCreateChat} data-testid="button-create-chat">
-                  Create Chat
-                </Button>
-              </div>
-            </DialogContent>
-          </Dialog>
+          {!timerRunning ? (
+            <Button 
+              variant="ghost" 
+              size="sm"
+              className="text-[#54656f] text-xs"
+              onClick={handleStartTimer}
+              data-testid="button-start-timer"
+            >
+              Start Time Trial
+            </Button>
+          ) : (
+            <div className="flex items-center gap-1">
+              <span className="font-mono text-sm font-medium text-[#111b21] min-w-[50px]" data-testid="text-timer">
+                {formatTime(elapsedTime)}
+              </span>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className="text-[#54656f] h-8 w-8"
+                    onClick={handlePauseTimer}
+                    data-testid="button-pause-timer"
+                  >
+                    {timerPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>{timerPaused ? "Resume" : "Pause"}</p>
+                </TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className="text-[#54656f] h-8 w-8"
+                    onClick={handleStopTimer}
+                    data-testid="button-stop-timer"
+                  >
+                    <Square className="w-4 h-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Stop</p>
+                </TooltipContent>
+              </Tooltip>
+            </div>
+          )}
           <Tooltip>
             <TooltipTrigger asChild>
               <Button 
                 variant="ghost" 
                 size="icon" 
                 className="text-[#54656f]" 
-                onClick={resetData}
+                onClick={handleResetTrial}
                 data-testid="button-reset"
               >
                 <RotateCcw className="w-5 h-5" />
@@ -152,9 +199,6 @@ export function ChatList() {
               <p>Download or view the demo knowledge database</p>
             </TooltipContent>
           </Tooltip>
-          <Button variant="ghost" size="icon" className="text-[#54656f]">
-            <MoreVertical className="w-5 h-5" />
-          </Button>
         </div>
       </div>
 
