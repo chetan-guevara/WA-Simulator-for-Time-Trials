@@ -1,0 +1,128 @@
+[
+  {
+    "name": "Mei Ling Tan",
+    "number": "+6591234567",
+    "message": "Are we still okay taking on one more client this month?",
+    "timestamp": 1768986840
+  },
+  {
+    "name": "Michael Thompson",
+    "number": "+14155558032",
+    "message": "Can you give me a rough idea of pricing before I book a call?",
+    "timestamp": 1769006820
+  },
+  {
+    "name": "Rachel Nguyen",
+    "number": "+17145556194",
+    "message": "How do I send you payment?",
+    "timestamp": 1769167680
+  },
+  {
+    "name": "James Carter",
+    "number": "+61412889734",
+    "message": "How fast could we realistically see results?",
+    "timestamp": 1769184060
+  },
+  {
+    "name": "Rina Saputra",
+    "number": "+6281377429183",
+    "message": "Do you work with clients in Indonesia?",
+    "timestamp": 1769248980
+  },
+  {
+    "name": "Benjamin Lee",
+    "number": "+6593345509",
+    "message": "What do you actually need from us to get started?",
+    "timestamp": 1769332440
+  },
+  {
+    "name": "Robert Chen",
+    "number": "+6596437812",
+    "message": "Who will I be talking to day-to-day once we sign?",
+    "timestamp": 1769425560
+  },
+  {
+    "name": "Aisha Rahman",
+    "number": "+447400663918",
+    "message": "How often do you check in with clients?",
+    "timestamp": 1769434740
+  },
+  {
+    "name": "Natalie Wong",
+    "number": "+6598113027",
+    "message": "Can we move our call to tomorrow instead?",
+    "timestamp": 1769446080
+  },
+  {
+    "name": "Daniel Foster",
+    "number": "+6588993344",
+    "message": "Do we need a deposit before kickoff or is invoice okay?",
+    "timestamp": 1769503740
+  },
+  {
+    "name": "Emily Foster",
+    "number": "+447901882744",
+    "message": "Hey, we've taken some time to go through your website and service pages in more detail, and we wanted to reach out properly rather than sending a quick one-liner. We're a company that's been operating for about two and a half years now, and up until this point we've handled most of our marketing internally. We've experimented with different approaches across social and paid ads, and while we've had some small wins, overall the results haven't been as consistent or scalable as we'd hoped, and it's starting to feel like we've hit a ceiling doing this on our own. After reviewing your offerings, the Growth Package really stood out to us and seems aligned with where we're at right now. We already have our brand messaging, core copy, and some existing ad creatives in place and are currently running ads, but we're not fully confident everything is structured in the best way or optimized properly. What we're really looking for is experienced guidance to tighten things up, improve performance, and help us build something more sustainable and predictable. We'd love to understand how quickly we could get started if we decided to move forward, as we're motivated to take action soon and have internal resources ready to support onboarding, provide access, and move quickly. It would also be helpful to know what the first few weeks typically look like once a client comes on, especially around setup, strategy, and early optimizations. If we were to make a decision today, when would you realistically be able to start working with us?",
+    "timestamp": 1769533320
+  },
+  {
+    "name": "Sophie Williams",
+    "number": "+447700112233",
+    "message": "Can you confirm the zoom link for tomorrow's team meeting?",
+    "timestamp": 1769610000
+  },
+  {
+    "name": "David Park",
+    "number": "+12025551234",
+    "message": "Is it okay if I take Friday off next week?",
+    "timestamp": 1769620000
+  },
+  {
+    "name": "Lucas Martin",
+    "number": "+33612345678",
+    "message": "Should I CC you on the invoice email to the Thompson account?",
+    "timestamp": 1769640000
+  },
+  {
+    "name": "Sofia Martinez",
+    "number": "+34611482903",
+    "message": "Where are you located and what time are you ope?",
+    "timestamp": 1769713320
+  },
+  {
+    "name": "Elena Vasquez",
+    "number": "+34622891045",
+    "message": "Can you send me the marketing Managers Phone and Email? I can't find it. I think her name was May?",
+    "timestamp": 1738055700
+  },
+  {
+    "name": "Michelle Teo",
+    "number": "+6598827341",
+    "message": "I need to talk to someone in the Finance department. I have an invoicing issue. Who do I reach out to?",
+    "timestamp": 1738062000
+  },
+  {
+    "name": "Alex Morgan",
+    "number": "+15035556642",
+    "message": "Random question, but did you leave your jacket at my place? Found one that looks like yours.",
+    "timestamp": 1738063800
+  },
+  {
+    "name": "David (Brother)",
+    "number": "+6591827364",
+    "message": "Did you get the invite for cousin Lisa's wedding? I need to know if you're coming so we can book the hotel together.",
+    "timestamp": 1738069200
+  },
+  {
+    "name": "Jerome Adler (Hubby)",
+    "number": "+6587234561",
+    "message": "Hey, we got a call from Sasha's school and she's been having problems with that girl Lizzie. Let's make some time to talk to her tonight.",
+    "timestamp": 1738078200
+  },
+  {
+    "name": "Mark Adler",
+    "number": "+12125554819",
+    "message": "Hey Jen, are you still coming to dinner tonight or are you working late again?",
+    "timestamp": 1738089000
+  }
+]
