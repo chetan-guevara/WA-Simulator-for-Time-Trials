@@ -6,6 +6,7 @@ import { Search, MoreVertical, Plus, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useState } from "react";
 import { nanoid } from "nanoid";
 
@@ -113,15 +114,22 @@ export function ChatList() {
               </div>
             </DialogContent>
           </Dialog>
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            className="text-[#54656f]" 
-            onClick={resetData}
-            data-testid="button-reset"
-          >
-            <RotateCcw className="w-5 h-5" />
-          </Button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="text-[#54656f]" 
+                onClick={resetData}
+                data-testid="button-reset"
+              >
+                <RotateCcw className="w-5 h-5" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Reset Small Database</p>
+            </TooltipContent>
+          </Tooltip>
           <Button variant="ghost" size="icon" className="text-[#54656f]">
             <MoreVertical className="w-5 h-5" />
           </Button>
