@@ -9,6 +9,7 @@ interface ChatState {
   currentUser: { name: string; avatar: string };
   searchQuery: string;
   isSidebarOpen: boolean;
+  isTimerRunning: boolean;
   
   // Actions
   setActiveConversation: (id: string | number | null) => void;
@@ -19,6 +20,7 @@ interface ChatState {
   toggleSidebar: () => void;
   importData: (json: unknown) => boolean;
   resetData: () => void;
+  setTimerRunning: (running: boolean) => void;
 }
 
 // Helper to simulate message delivery lifecycle
@@ -70,6 +72,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
   currentUser: { name: "Me", avatar: "https://github.com/shadcn.png" },
   searchQuery: "",
   isSidebarOpen: true,
+  isTimerRunning: false,
 
   setActiveConversation: (id) => {
     set({ activeConversationId: id, isSidebarOpen: false }); // On mobile, close sidebar when selecting
@@ -170,7 +173,9 @@ export const useChatStore = create<ChatState>((set, get) => ({
     }
   },
 
-  resetData: () => set({ conversations: initialConversations, activeConversationId: null }),
+  resetData: () => set({ conversations: initialConversations, activeConversationId: null, isTimerRunning: false }),
+  
+  setTimerRunning: (running) => set({ isTimerRunning: running }),
 }));
 
 // Expose import to window for debugging/demo

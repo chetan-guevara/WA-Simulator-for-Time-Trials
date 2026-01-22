@@ -6,10 +6,11 @@ import { Button } from "@/components/ui/button";
 export function Composer() {
   const [text, setText] = useState("");
   const sendMessage = useChatStore((state) => state.sendMessage);
+  const isTimerRunning = useChatStore((state) => state.isTimerRunning);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const handleSend = () => {
-    if (text.trim()) {
+    if (text.trim() && isTimerRunning) {
       sendMessage(text.trim());
       setText("");
       // Reset height
@@ -58,9 +59,10 @@ export function Composer() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Type a message"
+          placeholder={isTimerRunning ? "Type a message" : "Start time trial to send messages"}
           rows={1}
-          className="w-full py-3 px-2 sm:px-0 bg-transparent resize-none focus:outline-none max-h-32 text-[15px] placeholder:text-gray-500 leading-6"
+          disabled={!isTimerRunning}
+          className="w-full py-3 px-2 sm:px-0 bg-transparent resize-none focus:outline-none max-h-32 text-[15px] placeholder:text-gray-500 leading-6 disabled:opacity-50 disabled:cursor-not-allowed"
         />
       </div>
 

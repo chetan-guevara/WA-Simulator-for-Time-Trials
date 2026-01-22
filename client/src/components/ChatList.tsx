@@ -16,15 +16,16 @@ export function ChatList() {
     searchQuery,
     setSearchQuery,
     resetData,
+    isTimerRunning,
+    setTimerRunning,
   } = useChatStore();
 
-  const [timerRunning, setTimerRunning] = useState(false);
   const [timerPaused, setTimerPaused] = useState(false);
   const [elapsedTime, setElapsedTime] = useState(0);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
-    if (timerRunning && !timerPaused) {
+    if (isTimerRunning && !timerPaused) {
       intervalRef.current = setInterval(() => {
         setElapsedTime((prev) => prev + 1);
       }, 1000);
@@ -37,7 +38,7 @@ export function ChatList() {
         clearInterval(intervalRef.current);
       }
     };
-  }, [timerRunning, timerPaused]);
+  }, [isTimerRunning, timerPaused]);
 
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -59,6 +60,12 @@ export function ChatList() {
     setTimerRunning(false);
     setTimerPaused(false);
     setElapsedTime(0);
+  };
+
+  const handleConversationClick = (id: string | number) => {
+    if (isTimerRunning) {
+      setActiveConversation(id);
+    }
   };
 
   const handleResetTrial = () => {
@@ -112,7 +119,7 @@ export function ChatList() {
           <Avatar name="Me" className="w-10 h-10 text-sm bg-primary" />
         </div>
         <div className="flex items-center gap-1">
-          {!timerRunning ? (
+          {!isTimerRunning ? (
             <Button 
               variant="ghost" 
               size="sm"
@@ -221,10 +228,11 @@ export function ChatList() {
         {filteredConversations.map((conv) => (
           <div
             key={conv.id}
-            onClick={() => setActiveConversation(conv.id)}
+            onClick={() => handleConversationClick(conv.id)}
             className={clsx(
-              "flex items-center gap-3 px-3 py-3 cursor-pointer border-b border-border/50 transition-colors",
-              activeConversationId === conv.id ? "bg-[#f0f2f5]" : "hover:bg-[#f5f6f6]"
+              "flex items-center gap-3 px-3 py-3 border-b border-border/50 transition-colors",
+              isTimerRunning ? "cursor-pointer" : "cursor-not-allowed opacity-60",
+              activeConversationId === conv.id ? "bg-[#f0f2f5]" : isTimerRunning ? "hover:bg-[#f5f6f6]" : ""
             )}
             data-testid={`chat-item-${conv.id}`}
           >
