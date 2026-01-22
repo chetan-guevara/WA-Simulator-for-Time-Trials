@@ -62,8 +62,10 @@ export function ChatList() {
     setElapsedTime(0);
   };
 
+  const isActive = isTimerRunning && !timerPaused;
+
   const handleConversationClick = (id: string | number) => {
-    if (isTimerRunning) {
+    if (isActive) {
       setActiveConversation(id);
     }
   };
@@ -231,8 +233,8 @@ export function ChatList() {
             onClick={() => handleConversationClick(conv.id)}
             className={clsx(
               "flex items-center gap-3 px-3 py-3 border-b border-border/50 transition-colors",
-              isTimerRunning ? "cursor-pointer" : "cursor-not-allowed opacity-60",
-              activeConversationId === conv.id ? "bg-[#f0f2f5]" : isTimerRunning ? "hover:bg-[#f5f6f6]" : ""
+              isActive ? "cursor-pointer" : "cursor-not-allowed opacity-60",
+              activeConversationId === conv.id ? "bg-[#f0f2f5]" : isActive ? "hover:bg-[#f5f6f6]" : ""
             )}
             data-testid={`chat-item-${conv.id}`}
           >

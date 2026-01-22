@@ -7,10 +7,13 @@ export function Composer() {
   const [text, setText] = useState("");
   const sendMessage = useChatStore((state) => state.sendMessage);
   const isTimerRunning = useChatStore((state) => state.isTimerRunning);
+  const timerPaused = useChatStore((state) => state.timerPaused);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
+  const isActive = isTimerRunning && !timerPaused;
+
   const handleSend = () => {
-    if (text.trim() && isTimerRunning) {
+    if (text.trim() && isActive) {
       sendMessage(text.trim());
       setText("");
       // Reset height
@@ -59,9 +62,9 @@ export function Composer() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder={isTimerRunning ? "Type a message" : "Start time trial to send messages"}
+          placeholder={isActive ? "Type a message" : "Start time trial to send messages"}
           rows={1}
-          disabled={!isTimerRunning}
+          disabled={!isActive}
           className="w-full py-3 px-2 sm:px-0 bg-transparent resize-none focus:outline-none max-h-32 text-[15px] placeholder:text-gray-500 leading-6 disabled:opacity-50 disabled:cursor-not-allowed"
         />
       </div>
