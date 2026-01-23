@@ -2,11 +2,13 @@ import { useChatStore } from "@/hooks/use-chat-store";
 import { Avatar } from "./Avatar";
 import { format } from "date-fns";
 import { clsx } from "clsx";
-import { Search, RotateCcw, FileText, Play, Pause, Square } from "lucide-react";
+import { Search, RotateCcw, FileText, Play, Pause, Square, Settings } from "lucide-react";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useState, useEffect, useRef } from "react";
+import { apiRequest } from "@/lib/queryClient";
 
 export function ChatList() {
   const {
@@ -18,9 +20,13 @@ export function ChatList() {
     resetData,
     isTimerRunning,
     setTimerRunning,
+    timerPaused,
+    setTimerPaused,
+    visitorId,
+    currentTrialId,
+    setCurrentTrialId,
   } = useChatStore();
 
-  const [timerPaused, setTimerPaused] = useState(false);
   const [elapsedTime, setElapsedTime] = useState(0);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -46,20 +52,41 @@ export function ChatList() {
     return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
   };
 
-  const handleStartTimer = () => {
+  const handleStartTimer = async () => {
     setTimerRunning(true);
     setTimerPaused(false);
     setElapsedTime(0);
+    
+    try {
+      const response = await apiRequest("POST", "/api/trials/start", { visitorId });
+      const trial = await response.json();
+      setCurrentTrialId(trial.id);
+    } catch (error) {
+      console.error("Failed to start trial:", error);
+    }
   };
 
   const handlePauseTimer = () => {
     setTimerPaused(!timerPaused);
   };
 
-  const handleStopTimer = () => {
+  const handleStopTimer = async () => {
+    // Log the trial stop to the database
+    if (currentTrialId) {
+      try {
+        await apiRequest("POST", "/api/trials/stop", { 
+          trialId: currentTrialId, 
+          durationSeconds: elapsedTime 
+        });
+      } catch (error) {
+        console.error("Failed to stop trial:", error);
+      }
+    }
+    
     setTimerRunning(false);
     setTimerPaused(false);
     setElapsedTime(0);
+    setCurrentTrialId(null);
   };
 
   const isActive = isTimerRunning && !timerPaused;
@@ -70,8 +97,8 @@ export function ChatList() {
     }
   };
 
-  const handleResetTrial = () => {
-    handleStopTimer();
+  const handleResetTrial = async () => {
+    await handleStopTimer();
     resetData();
   };
 
@@ -206,6 +233,23 @@ export function ChatList() {
             </TooltipTrigger>
             <TooltipContent>
               <p>Download or view the demo knowledge database</p>
+            </TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Link href="/admin">
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="text-[#54656f]"
+                  data-testid="button-admin"
+                >
+                  <Settings className="w-5 h-5" />
+                </Button>
+              </Link>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Admin Panel</p>
             </TooltipContent>
           </Tooltip>
         </div>

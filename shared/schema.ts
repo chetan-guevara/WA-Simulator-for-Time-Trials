@@ -1,6 +1,7 @@
-import { pgTable, text, serial, integer, boolean, timestamp, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, timestamp, jsonb, varchar } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
+import { sql } from "drizzle-orm";
 
 // Although this is a client-side simulation, we define the schema here for type sharing
 // and potential future backend integration.
@@ -67,3 +68,17 @@ export const importDumpSchema = z.object({
 });
 
 export type ConversationDump = z.infer<typeof importDumpSchema>;
+
+// Time trials table for tracking user sessions
+export const timeTrials = pgTable("time_trials", {
+  id: serial("id").primaryKey(),
+  visitorId: text("visitor_id").notNull(), // Browser fingerprint/session ID
+  userNumber: integer("user_number").notNull(), // Sequential user number (USER 1, USER 2, etc.)
+  startedAt: timestamp("started_at").notNull(),
+  stoppedAt: timestamp("stopped_at"),
+  durationSeconds: integer("duration_seconds"),
+});
+
+export const insertTimeTrialSchema = createInsertSchema(timeTrials).omit({ id: true });
+export type InsertTimeTrial = z.infer<typeof insertTimeTrialSchema>;
+export type TimeTrial = typeof timeTrials.$inferSelect;

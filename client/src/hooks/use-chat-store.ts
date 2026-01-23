@@ -10,6 +10,9 @@ interface ChatState {
   searchQuery: string;
   isSidebarOpen: boolean;
   isTimerRunning: boolean;
+  timerPaused: boolean;
+  visitorId: string;
+  currentTrialId: number | null;
   
   // Actions
   setActiveConversation: (id: string | number | null) => void;
@@ -21,6 +24,8 @@ interface ChatState {
   importData: (json: unknown) => boolean;
   resetData: () => void;
   setTimerRunning: (running: boolean) => void;
+  setTimerPaused: (paused: boolean) => void;
+  setCurrentTrialId: (id: number | null) => void;
 }
 
 // Helper to simulate message delivery lifecycle
@@ -66,6 +71,24 @@ const simulateMessageStatus = (
   }, 800);
 };
 
+// Generate or retrieve visitor ID from localStorage (browser-safe)
+const getVisitorId = (): string => {
+  if (typeof window === 'undefined' || typeof localStorage === 'undefined') {
+    return nanoid(); // Fallback for SSR/test contexts
+  }
+  const key = 'whatsapp_visitor_id';
+  try {
+    let id = localStorage.getItem(key);
+    if (!id) {
+      id = nanoid();
+      localStorage.setItem(key, id);
+    }
+    return id;
+  } catch {
+    return nanoid(); // Fallback if localStorage is blocked
+  }
+};
+
 export const useChatStore = create<ChatState>((set, get) => ({
   conversations: initialConversations,
   activeConversationId: null,
@@ -73,6 +96,9 @@ export const useChatStore = create<ChatState>((set, get) => ({
   searchQuery: "",
   isSidebarOpen: true,
   isTimerRunning: false,
+  timerPaused: false,
+  visitorId: getVisitorId(),
+  currentTrialId: null,
 
   setActiveConversation: (id) => {
     set({ activeConversationId: id, isSidebarOpen: false }); // On mobile, close sidebar when selecting
@@ -173,9 +199,17 @@ export const useChatStore = create<ChatState>((set, get) => ({
     }
   },
 
-  resetData: () => set({ conversations: initialConversations, activeConversationId: null, isTimerRunning: false }),
+  resetData: () => set({ 
+    conversations: initialConversations, 
+    activeConversationId: null, 
+    isTimerRunning: false,
+    timerPaused: false,
+    currentTrialId: null,
+  }),
   
   setTimerRunning: (running) => set({ isTimerRunning: running }),
+  setTimerPaused: (paused) => set({ timerPaused: paused }),
+  setCurrentTrialId: (id) => set({ currentTrialId: id }),
 }));
 
 // Expose import to window for debugging/demo
